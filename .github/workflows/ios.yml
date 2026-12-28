@@ -21,8 +21,8 @@ permissions:
 
 jobs:
   ios:
-    runs-on: macos-latest
-    timeout-minutes: 40
+    runs-on: macos-14
+    timeout-minutes: 60
     env:
       IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.lijin.renqing' }}
       IOS_BUILD_NUMBER: ${{ github.run_number }}
