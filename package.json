@@ -1,0 +1,49 @@
+{
+  "name": "renqing-ledger",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "android:sync": "npm run build && cap sync android",
+    "android:build": "npm run android:sync && node scripts/build-android.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:android": "node tests/android-device-smoke.mjs",
+    "ios:sync": "npm run build && cap sync ios",
+    "ios:open": "cap open ios",
+    "package:github": "node scripts/package-github.mjs"
+    ,"server:dev": "npm --prefix server run dev",
+    "server:test": "npm --prefix server test",
+    "prepare:deploy": "npm run build && node scripts/prepare-deploy.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/filesystem": "^6.0.3",
+    "@capacitor/ios": "^6.2.1",
+    "@capacitor/local-notifications": "^6.1.2",
+    "@capacitor/share": "^6.0.3",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.468.0",
+    "pinyin-pro": "^3.29.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.0",
+    "tesseract.js": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.58.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  }
+}

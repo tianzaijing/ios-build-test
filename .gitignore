@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.reference/
+test-results/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.keystore
+*.jks
+release/

@@ -1,0 +1,17 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir, copyFile, stat, readFile } from 'node:fs/promises';
+import path from 'node:path';
+const root = process.cwd();
+const wrapper = path.join(root, 'android', 'gradlew.bat');
+const result = spawnSync(wrapper, ['--no-daemon', ':app:assembleDebug'], { cwd: path.join(root, 'android'), stdio: 'inherit', shell: true, windowsHide: true });
+if (result.error) throw result.error;
+if (result.status !== 0) process.exit(result.status ?? 1);
+const source = path.join(root, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
+const targetDir = path.join(root, 'release');
+await mkdir(targetDir, { recursive: true });
+const target = path.join(targetDir, 'renqing-ledger-android.apk');
+await copyFile(source, target);
+const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+await copyFile(source, path.join(targetDir, `renqing-ledger-android-v${version}.apk`));
+const { size } = await stat(target);
+console.log(`Android debug APK created at ${target} (${(size / 1024 / 1024).toFixed(1)} MB).`);

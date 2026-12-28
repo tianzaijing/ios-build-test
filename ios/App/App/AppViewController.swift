@@ -1,0 +1,8 @@
+import Capacitor
+
+@objc(AppViewController)
+class AppViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(BackupImportPlugin())
+    }
+}

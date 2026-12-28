@@ -1,0 +1,44 @@
+﻿services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: renqing
+      POSTGRES_USER: renqing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - renqing-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U renqing -d renqing"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ../server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      DATABASE_URL: postgres://renqing:${POSTGRES_PASSWORD}@postgres:5432/renqing
+      JWT_SECRET: ${JWT_SECRET:?Set a 32+ character JWT_SECRET in deploy/.env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set the first admin email in deploy/.env}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS to your HTTPS web app origin}
+      TRUST_PROXY: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8081}:80"
+    volumes:
+      - ../release/deploy-web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [api]
+
+volumes:
+  renqing-postgres:
+
